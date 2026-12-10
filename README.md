@@ -405,7 +405,7 @@ var s = sim(c)
 s.power_on().unwrap()
 s.set_switch(1, true)
 s.advance_to(1e-3).unwrap()
-print(s.voltage_at("top"))      // 5 (1 − e⁻¹) ≈ 3.16
+println(s.voltage_at("top"))      // 5 (1 − e⁻¹) ≈ 3.16
 ```
 
 `operating_point()` finds the circuit settled; `power_on()` starts it from empty; `advance_to(t)`
@@ -432,7 +432,7 @@ var doc = document("resistor R1  0 0  6 0  470   # the load\nground 0 0\n")
 
 doc.move(1, 2, 1).unwrap()
 doc.revalue(1, "1k").unwrap()
-print(doc.text())               // resistor R1  2 1  8 1  1k    # the load
+println(doc.text())               // resistor R1  2 1  8 1  1k    # the load
 ```
 
 ```

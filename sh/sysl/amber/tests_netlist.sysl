@@ -179,5 +179,5 @@ agree(net: Netlist, names: []const string, expected: []const real)
             if a != Op then assert((got_row[0] - scale).abs() <= near)
 
             if (got - want).abs() > tol
-                print(s"${names[j]} at ${expected[r * width]}: amber ${got}, ngspice ${want}")
+                println(s"${names[j]} at ${expected[r * width]}: amber ${got}, ngspice ${want}")
                 assert(false)

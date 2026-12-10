@@ -19,7 +19,7 @@ main(args: []string) -> Result[unit, string]
     val lines = report(text).map_err(e -> s"${file}: ${e}")?
 
     for k in 0..<lines.len()
-        print(lines[k])
+        println(lines[k])
 
     Ok(())
 

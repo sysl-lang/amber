@@ -306,7 +306,7 @@ zener_breakdown()
 
             val v = s.voltage_at("k")
 
-            if !(v > low && v < high) then print(s"${volts} V zener at ${amps} A: ${v}")
+            if !(v > low && v < high) then println(s"${volts} V zener at ${amps} A: ${v}")
 
             assert(v > low && v < high)
 
