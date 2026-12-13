@@ -1344,10 +1344,10 @@ private segments_of(elements: Buf[Element]) -> Buf[Segment]
                 if on_segment(x, y, w)
                     val d = max_of((x - w.x1).abs(), (y - w.y1).abs())
 
-                    if d > 0 && d < steps && !has(&cuts, d) then cuts.push(d)
+                    if d > 0 && d < steps && !cuts.contains(d) then cuts.push(d)
 
         cuts.push(steps)
-        sort(&cuts)
+        cuts.sort_stable()
 
         for k in 1..<cuts.len()
             val (ax, ay) = along(w, cuts[k - 1], steps)
@@ -1360,20 +1360,3 @@ private segments_of(elements: Buf[Element]) -> Buf[Segment]
 // The grid point `d` of `steps` along wire `w`. A diagonal wire's points between grid points round.
 private along(w: Element, d: int, steps: int) -> (int, int) =
     (w.x1 + (w.x2 - w.x1) * d / steps, w.y1 + (w.y2 - w.y1) * d / steps)
-
-private has(b: *Buf[int], v: int) -> bool
-    for k in 0..<b.len()
-        if b[k] == v then return true
-
-    false
-
-private sort(b: *Buf[int])
-    for i in 1..<b.len()
-        var j = i
-
-        while j > 0 && b[j - 1] > b[j]
-            val t = b[j]
-
-            b[j] = b[j - 1]
-            b[j - 1] = t
-            j -= 1

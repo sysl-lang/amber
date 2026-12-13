@@ -8,7 +8,7 @@ import sh.sysl.sdl3.{Event, EventKind, SCANCODE_ESCAPE, SCANCODE_B, SCANCODE_C, 
                      SCANCODE_EQUALS, SCANCODE_MINUS, SCANCODE_KP_PLUS, SCANCODE_KP_MINUS}
 import sh.sysl.plutovg
 import sh.sysl.ui.Rect
-import sysl.buf.{Buf, buf}
+import sysl.buf.{Buf, buf, buf_filled}
 import sysl.math.{max, min}
 import sysl.text.fields
 import sysl.time.monotonic
@@ -573,30 +573,18 @@ dot_speed(amps: real, most: real) -> real
     3.0 * amps / most
 
 model(file: string, sch: Schematic) -> &Model
-    var flows: Buf[real] = buf()
-    var parts: Buf[real] = buf()
-    var bases: Buf[real] = buf()
-    var emitters: Buf[real] = buf()
-    var grounds: Buf[real] = buf()
-    var held_segments: Buf[Hold] = buf()
-    var held_parts: Buf[Hold] = buf()
-    var held_bases: Buf[Hold] = buf()
-    var held_emitters: Buf[Hold] = buf()
-    var held_grounds: Buf[Hold] = buf()
-
-    for _ in 0..<sch.segments.len()
-        flows.push(0.0)
-        held_segments.push(Hold(0.0, 0.0))
-
-    for _ in 0..<sch.elements.len()
-        parts.push(0.0)
-        bases.push(0.0)
-        emitters.push(0.0)
-        grounds.push(0.0)
-        held_parts.push(Hold(0.0, 0.0))
-        held_bases.push(Hold(0.0, 0.0))
-        held_emitters.push(Hold(0.0, 0.0))
-        held_grounds.push(Hold(0.0, 0.0))
+    val segments = sch.segments.len()
+    val elements = sch.elements.len()
+    val flows = buf_filled(segments, 0.0)
+    val parts = buf_filled(elements, 0.0)
+    val bases = buf_filled(elements, 0.0)
+    val emitters = buf_filled(elements, 0.0)
+    val grounds = buf_filled(elements, 0.0)
+    val held_segments = buf_filled(segments, Hold(0.0, 0.0))
+    val held_parts = buf_filled(elements, Hold(0.0, 0.0))
+    val held_bases = buf_filled(elements, Hold(0.0, 0.0))
+    val held_emitters = buf_filled(elements, Hold(0.0, 0.0))
+    val held_grounds = buf_filled(elements, Hold(0.0, 0.0))
 
     val m: &Model = Model(file, sch, sim(sch.circuit), "", buf(), false, 0, 0, -1, true, true, speed_index(sch.speed), flows,
                   parts, bases, emitters, grounds, held_segments, held_parts, held_bases, held_emitters, held_grounds, 0.0, 0.0,

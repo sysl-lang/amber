@@ -1,6 +1,6 @@
 module sh.sysl.amber
 
-import sysl.buf.{Buf, buf}
+import sysl.buf.{Buf, buf, buf_filled}
 import sysl.math.{max, min}
 import sysl.math.complex.Complex
 
@@ -1506,13 +1506,7 @@ private lamp_line(volts: real, watts: real, rise: real) -> (real, real)
 
     (g, -TUNGSTEN_ALPHA * lamp_ohms(volts, watts, 0.0) * g * g)
 
-private zeros(n: int) -> Buf[real]
-    var b: Buf[real] = buf()
-
-    for _ in 0..<n
-        b.push(0.0)
-
-    b
+private zeros(n: int) -> Buf[real] = buf_filled(usize(n), 0.0)
 
 // Copy `from` into `to`, which is as long.
 private copy(from: *Buf[real], to: *Buf[real])

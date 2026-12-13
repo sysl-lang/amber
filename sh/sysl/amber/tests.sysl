@@ -1,6 +1,8 @@
 module sh.sysl.amber
 @tests
 
+import sysl.buf.{Buf, buf}
+
 private near(got: real, want: real, tol: real) -> bool = (got - want).abs() <= tol
 
 // --- Values -----------------------------------------------------------------------------------------
@@ -339,6 +341,29 @@ segment_currents()
     // − end, 5 mA on the right half and all 10 mA on the left; the ground symbol carries nothing.
     assert(near(amps[2], -10e-3, 1e-9))
     assert(near(amps[3], -5e-3, 1e-9))
+
+@test("a wire's cuts come out in order along it, once each, whatever order the parts are listed in")
+segment_cuts_ordered()
+    val sch = parse_schematic("""
+        battery B1 0 0 0 4 5
+        wire 0 0 12 0
+        resistor R2 8 0 8 4 1k
+        resistor R1 4 0 4 4 1k
+        wire 8 -4 8 0
+        wire 0 4 12 4
+        ground 4 4
+        """).unwrap()
+    var top: Buf[Segment] = buf()
+
+    for k in 0..<sch.segments.len()
+        if sch.segments[k].element == 1 then top.push(sch.segments[k])
+
+    // Cut at 8 (twice: R2 and the upright wire) before 4; the pieces run 0–4, 4–8, 8–12.
+    assert(top.len() == 3)
+    assert(top[0].x1 == 0 && top[0].x2 == 4)
+    assert(top[1].x1 == 4 && top[1].x2 == 8)
+    assert(top[2].x1 == 8 && top[2].x2 == 12)
+    assert(sch.segments.len() == 7)
 
 @test("in a single loop, every wire carries the loop's current")
 loop_current()

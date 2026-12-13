@@ -1,6 +1,6 @@
 module sh.sysl.amber
 
-import sysl.buf.{Buf, buf}
+import sysl.buf.{Buf, buf, buf_filled}
 import sysl.math.{Float, Magnitude, max}
 import sysl.math.complex.Complex
 
@@ -338,22 +338,12 @@ struct System[T: Entry]
 end System
 
 system[T: Entry](n: int) -> System[T]
-    var a: Buf[T] = buf()
-    var z: Buf[T] = buf()
-    var written: Buf[bool] = buf()
-    var live: Buf[bool] = buf()
-    var counts: Buf[int] = buf()
-    var largest: Buf[real] = buf()
-
-    for _ in 0..<n * n
-        a.push(T.zero())
-        written.push(false)
-
-    for _ in 0..<n
-        z.push(T.zero())
-        live.push(true)
-        counts.push(0)
-        largest.push(0.0)
+    val a = buf_filled(usize(n * n), T.zero())
+    val z = buf_filled(usize(n), T.zero())
+    val written = buf_filled(usize(n * n), false)
+    val live = buf_filled(usize(n), true)
+    val counts = buf_filled(usize(n), 0)
+    val largest = buf_filled(usize(n), 0.0)
 
     System(n, a, z, written, buf(), false, 0, buf(), buf(), buf(), buf(), buf(), buf(), buf(), buf(),
         buf(), buf(), buf(), z.copy(), live.copy(), live, counts.copy(), counts, largest)
