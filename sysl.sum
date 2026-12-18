@@ -11,10 +11,12 @@ github.com/sysl-lang/plutovg v0.2.8 sha256:9f0ff7c5a277fbcedacb7734339d564813577
 github.com/sysl-lang/plutovg v0.2.9 sha256:5648effc5414da4c8a4aae23de151b44b17a84f27faf3538a2614b4359962b2a
 github.com/sysl-lang/png v0.2.3 sha256:dfca3904935431bf4a72eb3335971b4944ee02489d443b064b507f610f0e6ebe
 github.com/sysl-lang/png v0.2.4 sha256:5cc0bad5b1aebba8e4a2c6a6a3523d9262843e21d45672a426826406ca1cb63b
+github.com/sysl-lang/png v0.2.6 sha256:cb723d73ff26bf90c6b3006181c4cb020eb5019700230fd5fcdd7e6c9d3d187d
 github.com/sysl-lang/sdl3 v0.3.24 sha256:ebc146f3729c58e3c8a1bdac7d4849d1f667f410eeb3027b1cd9cbb625540e98
 github.com/sysl-lang/sdl3 v0.3.25 sha256:a3b370f7b3919c82fbe71e69a9bd848a308c82c45c23cef9bdfe963d775f2405
 github.com/sysl-lang/sdl3 v0.3.26 sha256:7e1d2be947703744c6855a09e6016992edac26346529714ce781ac0f5af276cb
 github.com/sysl-lang/sdl3 v0.3.27 sha256:009968ed7e555e168342590c9e34e1254f9338f03f736b1135da7a0fd8b8fd99
+github.com/sysl-lang/sdl3 v0.3.30 sha256:1b7d8a7b500581144b289fb8ff6028439d591b3c42f4dfe17a28ba7e00b039bf
 github.com/sysl-lang/skitter v0.3.5 sha256:f388fefb6d53ff4c609b3bdd3e12466dc7bc7bfc89cd892bbf791d80fa121ab0
 github.com/sysl-lang/skitter v0.3.7 sha256:83749ba0ecb490497779fb6a4b9988bf8d11ab6e0940be00c357687a1e598abc
 github.com/sysl-lang/skitter v0.3.8 sha256:f0f6c5dcfdf985d6f71f723545182e4484b8ea8f556e261e47d9361c24592142
@@ -26,6 +28,7 @@ github.com/sysl-lang/syslui v0.2.5 sha256:e1e1b0d8c9041ca4787bd7104e341b1af34d8a
 github.com/sysl-lang/syslui v0.2.6 sha256:2e585e0bdf7228080bccdc3fdfe30a7375323611ff5149ac9a596d0e3eb5827c
 github.com/sysl-lang/syslui v0.2.7 sha256:02f7fe8e65787c3545ae319a366c6017305901b3c694385829fce0cc8be5a48b
 github.com/sysl-lang/syslui v0.2.8 sha256:55bc4eff3dc8a71e671e39e45349938ebaf5a1719cb38d77dea296f857752551
+github.com/sysl-lang/syslui v0.2.11 sha256:db5700f1650c2fec1b7283dc374b81ad92ef69e9ef0bb48941f70ba26c09ab02
 github.com/sysl-lang/syslui-sdl v0.2.23 sha256:f0f67fa473c8c097baad5b18f4efba6ae0b8b3572bd1ffebff75c05543fe705c
 github.com/sysl-lang/syslui-sdl v0.2.25 sha256:ff797c848d165b90e37de22abcbf62de9d422b81f5f6f96b654a337f9be25007
 github.com/sysl-lang/syslui-sdl v0.2.26 sha256:4eb13f2074d6a2120b0dd09df796dc2667c668bf8cb8dc8ddc83fd549679e67d

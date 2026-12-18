@@ -6,7 +6,7 @@
 package {
   name    = "amber-app"
   version = "0.2.4"
-  sysl    = "0.20.0"
+  sysl    = "0.21.2"
 }
 
 optimization = "2"
@@ -21,7 +21,7 @@ requires {
 
 dependencies {
   amber      { workspace = true }
-  syslui-sdl { git = "github.com/sysl-lang/syslui-sdl", version = "0.2.37" }
+  syslui-sdl { git = "github.com/sysl-lang/syslui-sdl", version = "0.2.40" }
   // The schematic is drawn with PlutoVG directly; 0.2.7 takes a read-only dash pattern.
   plutovg    { git = "github.com/sysl-lang/plutovg",    version = "0.2.9" }
 }
