@@ -10,6 +10,7 @@
 // frame's drawing.
 
 import sh.sysl.amber.{Switch, Pin}
+import sh.sysl.ui_sdl.{rest, wake}
 import sysl.buf.{Buf, buf}
 import sysl.math.{max, min}
 import sysl.sync.Atomic
@@ -53,6 +54,13 @@ work(e: &Model, dt: real)
     e.run(step * e.pace(), max(1, int(step * 60.0 * real(SAMPLES_PER_FRAME))))
 
     if e.hearing() then e.ear.play() else e.ear.hush()
+
+    // The circuit stopped by itself, which a window at rest would not see.
+    if !e.running then wake()
+
+// Whether nothing on screen moves until something is done in the window: the circuit is paused, or
+// cannot be solved.
+still(m: &Model) -> bool = !m.running || m.trouble != ""
 
 // Put the window's model `ui` and the thread's `e` side by side: what was done in the window goes to
 // `e`, and what `e` has reached comes back to be drawn.
@@ -117,6 +125,8 @@ as_engine(e: &Model)
 frame(ui: &Model, link: &sync Link, dt: real)
     tick(ui, dt)
     link.engine.with((p) -> exchange(ui, *p))
+
+    if still(ui) then rest()
 
 // Start the thread that runs the model behind `link`'s lock.
 start_thread(link: &sync Link) -> Option[Thread] = spawn(&drive, &*link)

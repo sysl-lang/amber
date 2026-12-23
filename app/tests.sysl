@@ -1161,6 +1161,23 @@ remote_work_paces()
     assert(bad.trouble != "" && bad.trouble == stuck.trouble)
     assert(status(bad).contains("cannot solve:"))
 
+@test("a window is still only while its circuit is paused or cannot be solved")
+still_window()
+    val (ui, e) = paired(RC)
+
+    ui.running = true
+    exchange(ui, e)
+    assert(!still(ui))
+    press(ui, SCANCODE_SPACE)
+    assert(still(ui), "paused")
+    press(ui, SCANCODE_SPACE)
+    assert(!still(ui), "and running again")
+
+    val (bad, stuck) = paired("battery B1 0 0 0 1 5\nwire 0 0 0 1\nground 0 1")
+
+    exchange(bad, stuck)
+    assert(still(bad), "nothing to run")
+
 @test("a restart in the window starts the thread's copy again, and both forget what the meters read")
 remote_restart()
     val (ui, e) = paired(RC)
